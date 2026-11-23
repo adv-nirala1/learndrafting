@@ -19,7 +19,7 @@ public class MultipartStorageConfiguration {
 		return new MultipartConfigElement(
 				stagingDirectory.toString(),
 				DataSize.ofMegabytes(50).toBytes(),
-				DataSize.ofMegabytes(500).toBytes(),
+				DataSize.ofMegabytes(250).toBytes(),
 				Math.toIntExact(DataSize.ofKilobytes(256).toBytes()));
 	}
 }

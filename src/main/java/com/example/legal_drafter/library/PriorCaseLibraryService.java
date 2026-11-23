@@ -29,7 +29,7 @@ public class PriorCaseLibraryService {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(PriorCaseLibraryService.class);
 	private static final long MAX_SOURCE_FILE_SIZE = 50L * 1024 * 1024;
-	private static final int MAX_FILES_PER_IMPORT = 4_000;
+	private static final int MAX_FILES_PER_IMPORT = 5;
 
 	private final PriorCaseDatabase database;
 	private final PriorCaseTextExtractor textExtractor;
@@ -57,9 +57,15 @@ public class PriorCaseLibraryService {
 
 		Path directory = configuredDirectory.toRealPath(LinkOption.NOFOLLOW_LINKS);
 		List<Path> files = new ArrayList<>();
+		int supportedFiles = 0;
 		try (DirectoryStream<Path> entries = Files.newDirectoryStream(directory)) {
 			for (Path entry : entries) {
 				files.add(entry);
+				String filename = safeFilename(entry.getFileName().toString());
+				if (!filename.startsWith("~$") && Files.isRegularFile(entry, LinkOption.NOFOLLOW_LINKS)
+						&& isSupported(extensionOf(filename)) && ++supportedFiles > MAX_FILES_PER_IMPORT) {
+					throw new IOException("The configured import folder contains more than 5 Word files.");
+				}
 			}
 		}
 		files.sort(Comparator.comparing(path -> path.getFileName().toString(), String.CASE_INSENSITIVE_ORDER));
@@ -105,7 +111,11 @@ public class PriorCaseLibraryService {
 			throw new IllegalArgumentException("Select at least one Word document.");
 		}
 		if (files.size() > MAX_FILES_PER_IMPORT) {
-			throw new IllegalArgumentException("Select no more than 4,000 files per import.");
+			throw new IllegalArgumentException("Select no more than 5 files per import.");
+		}
+		long totalBytes = files.stream().mapToLong(MultipartFile::getSize).sum();
+		if (totalBytes > 250L * 1024 * 1024) {
+			throw new IllegalArgumentException("The combined upload must not exceed 250 MB.");
 		}
 
 		ImportCounts counts = new ImportCounts();

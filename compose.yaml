@@ -1,0 +1,15 @@
+services:
+  legal-drafter:
+    build: .
+    ports:
+      - "${PORT:-8081}:${PORT:-8081}"
+    environment:
+      PORT: ${PORT:-8081}
+      LEGAL_DRAFTER_ADDRESS: 0.0.0.0
+      LEGAL_DRAFTER_DATA_DIR: /data
+    volumes:
+      - legal-drafter-data:/data
+    restart: unless-stopped
+
+volumes:
+  legal-drafter-data:

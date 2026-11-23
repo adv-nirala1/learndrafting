@@ -261,6 +261,12 @@ a { color: inherit; }
 .preview-footer { display: flex; flex-wrap: wrap; align-items: end; gap: 9px; padding: 13px 19px; border-top: 1px solid var(--border); background: var(--surface-alt); }
 .preview-footer .field { min-width: 220px; flex: 1; }
 .preview-footer .secondary-link { margin-right: auto; color: var(--muted); font-size: 12px; }
+.usage-panel { padding: 15px 18px; }
+.usage-panel summary { cursor: pointer; font-weight: 650; }
+.usage-panel p { color: var(--muted); font-size: 13px; }
+#usageDetails { display: grid; grid-template-columns: minmax(190px, 1fr) minmax(100px, auto); gap: 7px 14px; max-width: 520px; }
+#usageDetails dt { color: var(--muted); }
+#usageDetails dd { margin: 0; font-variant-numeric: tabular-nums; }
 
 @media (max-width: 880px) {
 	.topbar { flex-wrap: wrap; }

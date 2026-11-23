@@ -15,8 +15,8 @@ a volume protected by BitLocker or equivalent full-disk encryption.
 ## Imports, downloads, and logs
 
 Only the authenticated owner can search, upload, download, export, or delete documents. Uploads require a
-valid session and CSRF token. The app accepts `.doc` and `.docx`, limits each file to 50 MB and each request
-to 500 MB, and allows up to 4,000 files per request. Temporary upload files are staged under the app data
+valid session and CSRF token. Demo imports accept up to five files at a time, with a 50 MB per-file limit
+and a 250 MB combined request limit. Temporary upload files are staged under the app data
 directory. Stored paths use generated SHA-256 names rather than supplied filenames; original names are kept
 only as display/provenance metadata. Word extraction limits text to one million characters per document.
 Malformed or encrypted files may fail extraction. Do not upload documents you are not authorized to store.
@@ -24,6 +24,9 @@ Malformed or encrypted files may fail extraction. Do not upload documents you ar
 Imported files are parsed locally; content is not sent to a cloud service. The app avoids logging document
 text, search terms, retrieved passages, credentials, or tokens. Search and import errors should not disclose
 document content. Keep server logs and downloaded backups private.
+
+The Library's demo usage panel counts requests in memory and shows file/database sizes. It does not store
+request paths, search terms, or document text in those counters, and the counters reset when the server restarts.
 
 ## Search and legal review
 

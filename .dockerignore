@@ -1,0 +1,16 @@
+.git
+.github
+.vscode
+.idea
+target
+data
+uploads
+.env
+.env.*
+*.db
+*.sqlite*
+*.zip
+*.doc
+*.docx
+FILE_STRUCTURE_AND_CLEANUP.md
+HELP.md

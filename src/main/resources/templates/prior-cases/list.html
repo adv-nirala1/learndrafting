@@ -24,7 +24,7 @@
 				<button type="submit">Import configured Word documents</button>
 			</form>
 			<p th:unless="${importConfigured}">To enable import, set <code>LEGAL_DRAFTER_IMPORT_DIR</code> to the local source folder and restart the app. Only top-level .doc and .docx files are considered.</p>
-			<p>Imports skip temporary Word lock files, empty files, unsupported types, and files over 50 MB. Identical file contents are indexed once and their source filenames are retained.</p>
+			<p>For this demo, import up to 5 Word files at a time, no more than 50 MB each (250 MB combined). Imports skip temporary Word lock files, empty files, unsupported types, and oversized files. Identical file contents are indexed once and their source filenames are retained.</p>
 		</section>
 
 		<section aria-labelledby="search-heading">

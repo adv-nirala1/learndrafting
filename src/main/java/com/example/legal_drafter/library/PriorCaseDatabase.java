@@ -53,6 +53,10 @@ public class PriorCaseDatabase {
 		return count("prior_sections");
 	}
 
+	public long libraryDraftCount() throws SQLException {
+		return count("editor_drafts");
+	}
+
 	public List<LibraryDraft> listLibraryDrafts() throws SQLException {
 		List<LibraryDraft> drafts = new ArrayList<>();
 		try (Connection connection = open();

@@ -59,10 +59,17 @@
 			<label class="file-action">Import backup
 				<input id="bkIn" type="file" accept=".json,application/json">
 			</label>
-			<label class="file-action">Import Word files
+			<label class="file-action">Import Word files (up to 5)
 				<input id="wordIn" type="file" accept=".doc,.docx,.txt,.md,text/plain,text/markdown" multiple>
 			</label>
 		</section>
+		<details class="panel usage-panel">
+			<summary>Demo usage and storage</summary>
+			<p>Usage counters are kept in memory and reset when the server restarts. They do not record search terms or document text.</p>
+			<button id="refreshUsage" type="button">Refresh usage</button>
+			<p id="usageStatus" role="status">Usage details have not been loaded.</p>
+			<dl id="usageDetails" hidden></dl>
+		</details>
 
 		<div class="content-layout">
 			<aside class="panel category-panel" aria-label="Filter drafts by type">

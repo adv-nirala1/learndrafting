@@ -248,8 +248,10 @@ function normalizedWordHtml(html){
 }
 function importedWordText(html){const doc=new DOMParser().parseFromString(html,'text/html'),tables=[...doc.body.querySelectorAll('table')].map(table=>[...table.querySelectorAll('tr')].map(row=>[...row.querySelectorAll(':scope > td,:scope > th')].map(cell=>cell.innerText.trim()).filter(Boolean).join(' ')).join('\n')).join('\n');return (tables+'\n'+doc.body.innerText).replace(/\s+/g,' ').trim()}
 async function importWordFiles(files){
+ if(files.length>5)throw new Error('For this demo, import no more than 5 files at a time.');
  const opened=[];let failed=[];
  for(const file of files){try{
+  if(file.size>50*1024*1024)throw new Error('Each file is limited to 50 MB.');
   const ext=file.name.toLowerCase().split('.').pop();let text='',detectedType='',importedHtml='';
   if(['txt','md','markdown'].includes(ext))text=await file.text();
   else if(ext==='docx'){
@@ -332,6 +334,10 @@ $('#list').onclick=async e=>{const b=e.target.closest('button[data-a]');if(!b)re
  }catch(error){console.error('Library operation failed',error);toast('Could not update the library: '+error.message)}};
 $('#bkAll').onclick=()=>{const stores={};ldb.TYPES.forEach(t=>stores[t]=ldb.list(t));dl('legal-drafter-library-'+new Date().toISOString().slice(0,10)+'.json',{format:'legal-drafter-library',version:1,stores})};
 $('#wordIn').onchange=async e=>{const files=[...e.target.files];if(!files.length)return;const input=e.target;input.disabled=true;toast('Importing selected Word documents…');try{await importWordFiles(files)}catch(error){toast(error.message)}finally{input.value='';input.disabled=false}};
+
+function formatBytes(bytes){if(!bytes)return '0 bytes';const units=['bytes','KB','MB','GB'];let value=bytes,index=0;while(value>=1024&&index<units.length-1){value/=1024;index++}return value.toFixed(index?1:0)+' '+units[index]}
+async function loadUsage(){const status=$('#usageStatus'),details=$('#usageDetails');status.textContent='Loading usage…';try{const response=await fetch('/api/usage',{credentials:'same-origin'});if(!response.ok)throw new Error('Usage details could not be loaded.');const usage=await response.json(),rows=[['Requests since restart',usage.totalRequests],['API requests since restart',usage.apiRequests],['Upload requests since restart',usage.uploadRequests],['Requests in the last hour',usage.requestsLastHour],['SQLite database size',formatBytes(usage.databaseBytes)],['Stored Word files',formatBytes(usage.storedWordFileBytes)],['Reference documents',usage.referenceDocuments],['Searchable passages',usage.searchablePassages],['Editor drafts',usage.editorDrafts],['Case drafts',usage.caseDrafts]];details.replaceChildren();for(const [label,value] of rows){const term=document.createElement('dt'),description=document.createElement('dd');term.textContent=label;description.textContent=value;details.append(term,description)}details.hidden=false;status.textContent='Counters since '+new Date(usage.since).toLocaleString()+' (reset on server restart).'}catch(error){status.textContent=error.message}}
+$('#refreshUsage').onclick=loadUsage;
 $('#bkIn').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());let n=0;
  if(j.format==='legal-drafter-library'){for(const t of Object.keys(j.stores||{}))for(const r of j.stores[t]||[])if(ldb.TYPES.includes(r.type)&&!ldb.get(r.type,r.id)){await ldb.put(r);n++}}
  else if(j.format==='legal-drafter-draft'){const v=j.values||{},candidate=v.documentType||v.ctype,t=candidate==='service'?'wps':ldb.TYPES.includes(candidate)?candidate:'general';await ldb.put({id:ldb.newId(),type:t,name:f.name.replace(/\.json$/i,''),pname:v.pname||'',ref:v.crime_no||'',created:Date.now(),updated:Date.now(),data:j});n=1}

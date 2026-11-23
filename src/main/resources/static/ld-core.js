@@ -944,11 +944,11 @@ function autoFill(){extractFields();const n=linkAll();sync();toast(n?'Fields rea
 function showModal(h){const m=$('#modal');m.innerHTML='<div class="mbox">'+h+'<p><button id="mclose">Close</button></p></div>';m.style.display='flex';$('#mclose').onclick=()=>m.style.display='none'}
 function showChecks(){openReview()}
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',2600)}
-let st;
+let st,maxSt;
 async function persist(){if(!curRec)return true;try{const record=Object.assign({},curRec,{data:captureDraft(),name:($('#archiveName').value.trim()||curRec.name),pname:vals.pname||'',ref:vals.crime_no||vals.sess_ba_no||'',updated:Date.now()});await ldb.put(record);curRec=record;$('#saveStatus').textContent='Saved on this device · '+new Date().toLocaleTimeString();return true}catch(error){console.error('Save failed',error);$('#saveStatus').textContent='Save failed';toast('Could not save to the local database: '+error.message);return false}}
-function flushSave(){clearTimeout(st);return persist()}
-function save(){layout();clearTimeout(st);$('#saveStatus').textContent='Saving…';st=setTimeout(()=>persist(),500)}
-const dbSave=document.createElement('button');dbSave.type='button';dbSave.className='tbtn';dbSave.id='bLocalSave';dbSave.title='Save this draft on this device';dbSave.innerHTML='<svg class="ic"><use href="#i-save"/></svg><span>Save</span>';$('#titlebar').insertBefore(dbSave,$('#bSave'));dbSave.onclick=async()=>{clearTimeout(st);E.querySelectorAll('.auto-added').forEach(p=>p.classList.remove('auto-added'));if(await persist())toast('Draft saved on this device')};
+function flushSave(){clearTimeout(st);clearTimeout(maxSt);maxSt=null;return persist()}
+function save(){layout();clearTimeout(st);$('#saveStatus').textContent='Saving…';st=setTimeout(()=>flushSave(),1200);if(!maxSt)maxSt=setTimeout(()=>flushSave(),5000)}
+const dbSave=document.createElement('button');dbSave.type='button';dbSave.className='tbtn';dbSave.id='bLocalSave';dbSave.title='Save this draft now';dbSave.innerHTML='<svg class="ic"><use href="#i-save"/></svg><span>Save</span>';$('#titlebar').insertBefore(dbSave,$('#bSave'));dbSave.onclick=async()=>{clearTimeout(st);clearTimeout(maxSt);maxSt=null;E.querySelectorAll('.auto-added').forEach(p=>p.classList.remove('auto-added'));if(await persist())toast('Draft saved')};
 const fileRow=document.querySelector('#r-file .rg .row');
 ['bDashboard','bOpenDocx','bOpenDraft','bLocalSave','bDraftSave','bCopy','bSave','bPreview','bPrint'].forEach(id=>{const b=$('#'+id);if(!b)return;b.classList.remove('tbtn');b.classList.add('rb');fileRow.append(b)});
 const textOpenInput=document.createElement('input');textOpenInput.type='file';textOpenInput.accept='.txt,.md,.markdown,text/plain,text/markdown';textOpenInput.hidden=true;textOpenInput.id='textOpenInput';document.body.append(textOpenInput);
