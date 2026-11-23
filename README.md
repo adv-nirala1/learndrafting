@@ -4,7 +4,7 @@ A Spring Boot web application for drafting and organizing legal documents. The e
 
 ## Run locally
 
-Requirements: Java 21 or newer.
+Requirements: Java 17 or newer.
 
 On Windows, run:
 
