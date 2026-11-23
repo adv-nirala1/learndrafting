@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title th:text="${document.title} + ' - Prior-case library'">Prior document</title>
+</head>
+<body>
+	<main>
+		<nav aria-label="Main navigation">
+			<a th:href="@{/prior-cases}">Back to prior-case library</a>
+			<a th:href="@{/}">Dashboard</a>
+		</nav>
+		<h1 th:text="${document.title}">Document title</h1>
+		<p><strong>Drafting example only.</strong> Verify legal authorities and quotations against current authoritative sources. This document's text is not new-case evidence.</p>
+		<p th:if="${message}" role="status" th:text="${message}"></p>
+		<p th:if="${error}" role="alert" th:text="${error}"></p>
+		<p>Extraction status: <span th:text="${document.extractionStatus}"></span></p>
+		<p th:if="${document.storedFileName != null and !document.storedFileName.isBlank()}">
+			<a th:href="@{/prior-cases/{id}/download(id=${document.id})}">Download imported Word file</a>
+		</p>
+		<p><a th:href="@{/prior-cases/{id}/delete(id=${document.id})}">Delete this indexed document</a></p>
+
+		<section aria-labelledby="metadata-heading">
+			<h2 id="metadata-heading">Manually reviewed metadata</h2>
+			<p>Case number, court, and decision date are not inferred. Category and topic labels are automated suggestions, not legal conclusions; verify them against the document.</p>
+			<form th:action="@{/prior-cases/{id}/metadata(id=${document.id})}" method="post">
+				<p><label for="title">Display title</label><br>
+					<input id="title" name="title" maxlength="200" required th:value="${document.title}"></p>
+				<p><label for="caseNumber">Case number</label><br>
+					<input id="caseNumber" name="caseNumber" maxlength="100" th:value="${document.caseNumber}"></p>
+				<p><label for="court">Court</label><br>
+					<input id="court" name="court" maxlength="150" th:value="${document.court}"></p>
+				<p><label for="decisionDate">Decision date</label><br>
+					<input id="decisionDate" name="decisionDate" type="date" th:value="${document.decisionDate}"></p>
+				<p><label for="caseCategory">Case category</label><br>
+					<input id="caseCategory" name="caseCategory" maxlength="100" required th:value="${document.caseCategory}"></p>
+				<p><label for="topicTags">Topics (comma-separated)</label><br>
+					<input id="topicTags" name="topicTags" maxlength="500" th:value="${document.topicTags}"></p>
+				<button type="submit">Save verified metadata</button>
+			</form>
+			<p th:if="${!document.categoryReviewed}"><strong>Suggested labels not yet reviewed.</strong></p>
+			<h3>Source filenames</h3>
+			<ul><li th:each="source : ${document.sourceFiles}" th:text="${source}">source.docx</li></ul>
+		</section>
+
+		<section aria-labelledby="passages-heading">
+			<h2 id="passages-heading">Extracted passages</h2>
+			<p th:if="${#lists.isEmpty(document.sections)}">No text passages were extracted. The original source file remains unchanged.</p>
+			<article th:each="section : ${document.sections}">
+				<h3 th:text="${section.heading}">Section heading</h3>
+				<p>Classified as <span th:text="${section.type}"></span>; verify this label against the document.</p>
+				<pre th:text="${section.content}"></pre>
+			</article>
+		</section>
+	</main>
+</body>
+</html>

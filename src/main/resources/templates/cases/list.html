@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Saved drafts | Legal Drafter</title>
+</head>
+<body>
+	<main>
+		<h1>Saved new-case drafts</h1>
+		<p th:if="${message}" th:text="${message}" role="status"></p>
+		<p>These are new matters only. Prior-case documents are not stored in this list.</p>
+		<p th:if="${#lists.isEmpty(drafts)}">No saved drafts yet.</p>
+		<ul th:unless="${#lists.isEmpty(drafts)}">
+			<li th:each="draft : ${drafts}">
+				<a th:href="@{/cases/{id}(id=${draft.id})}" th:text="${draft.title}"></a>
+				<small>Updated <time th:text="${draft.updatedAt}"></time></small>
+			</li>
+		</ul>
+		<p><a th:href="@{/cases/new}">Start a new case</a></p>
+		<p><a th:href="@{/}">Back to home</a></p>
+	</main>
+</body>
+</html>

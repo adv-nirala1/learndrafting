@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Prior-case library - Legal Drafter</title>
+</head>
+<body>
+	<main>
+		<nav aria-label="Main navigation">
+			<a th:href="@{/Library.html}">Main library</a>
+			<a th:href="@{/cases}">New-case drafts</a>
+		</nav>
+		<h1>Prior-case library</h1>
+		<p><strong>Drafting examples only:</strong> these documents are not verified as current law. Check every authority, quotation, date, and proposition against an authoritative current source. They are not mixed with facts entered for a new case.</p>
+		<p th:if="${message}" role="status" th:text="${message}"></p>
+		<p th:if="${error}" role="alert" th:text="${error}"></p>
+
+		<section aria-label="Library status">
+			<p><span th:text="${documentCount}"></span> unique documents; <span th:text="${sectionCount}"></span> searchable passages.</p>
+			<p>Documents and extracted text are stored in the app data directory. Import is local-only; no external service is used.</p>
+			<p>To select multiple Word files, use <a th:href="@{/Library.html}">Import Word files</a> in the main library.</p>
+			<form th:if="${importConfigured}" th:action="@{/prior-cases/import}" method="post">
+				<button type="submit">Import configured Word documents</button>
+			</form>
+			<p th:unless="${importConfigured}">To enable import, set <code>LEGAL_DRAFTER_IMPORT_DIR</code> to the local source folder and restart the app. Only top-level .doc and .docx files are considered.</p>
+			<p>Imports skip temporary Word lock files, empty files, unsupported types, and files over 50 MB. Identical file contents are indexed once and their source filenames are retained.</p>
+		</section>
+
+		<section aria-labelledby="search-heading">
+			<h2 id="search-heading">Search in the main Library</h2>
+			<p>Use the single search box in the Library to search titles, categories, headings, and passages. Search results open in a read-only preview; editing creates a separate working copy.</p>
+			<a th:href="@{/Library.html}">Open the unified Library</a>
+		</section>
+		<form th:action="@{/logout}" method="post">
+			<button type="submit">Sign out</button>
+		</form>
+	</main>
+</body>
+</html>

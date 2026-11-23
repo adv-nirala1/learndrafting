@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Set up owner account | Legal Drafter</title>
+	<link rel="stylesheet" th:href="@{/auth.css}">
+</head>
+<body>
+	<main class="auth-shell">
+		<section class="auth-brand" aria-label="Legal Drafter">
+			<div class="brand-mark" aria-hidden="true">LD</div>
+			<p class="eyebrow">PRIVATE BY DESIGN</p>
+			<h1>Legal Drafter</h1>
+			<p>Create the owner account for this local workspace.</p>
+			<p class="brand-note">Choose a strong password. The app does not send documents or account details to a cloud service.</p>
+		</section>
+		<section class="auth-card">
+			<p class="eyebrow">FIRST-TIME SETUP</p>
+			<h2>Create owner account</h2>
+			<p class="auth-footnote">This one-time setup is available only on this computer. Use a unique password with at least 12 characters.</p>
+			<p class="auth-message error" th:if="${setupError}" th:text="${setupError}" role="alert"></p>
+			<form th:action="@{/setup}" method="post">
+				<label for="username">Owner username</label>
+				<input id="username" name="username" autocomplete="username" minlength="3" maxlength="64" required autofocus>
+				<label for="password">Password</label>
+				<input id="password" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
+				<button type="submit">Create owner account <span aria-hidden="true">→</span></button>
+			</form>
+		</section>
+	</main>
+</body>
+</html>

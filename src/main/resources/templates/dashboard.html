@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Legal Drafter</title>
+</head>
+<body>
+	<main>
+		<h1>Legal Drafter</h1>
+		<p>Signed in as <span th:text="${owner}"></span>.</p>
+		<nav aria-label="Main navigation">
+			<a th:href="@{/cases/new}">Start a new case</a>
+			<a th:href="@{/cases}">Saved drafts (<span th:text="${draftCount}"></span>)</a>
+			<a th:href="@{/prior-cases}">Prior-case library</a>
+		</nav>
+		<section aria-labelledby="precedent-search-heading">
+			<h2 id="precedent-search-heading">Search prior-case examples</h2>
+			<form th:action="@{/prior-cases}" method="get">
+				<label for="precedent-query">Keywords in a title, category, heading, or passage</label>
+				<input id="precedent-query" name="q" type="search" maxlength="200"
+						placeholder="retiral dues, termination of teacher, WPS, WPC, bail, narcotics, IPC, excise">
+				<button type="submit">Search library</button>
+			</form>
+			<p>Separate alternatives with commas. Results are prior-case examples and need human/current-law review. This library supports local retrieval; it does not train a model.</p>
+		</section>
+		<section aria-labelledby="security-heading">
+		<h2 id="security-heading">Security and storage</h2>
+		<dl>
+			<dt>Access</dt>
+			<dd>Single owner account. The app accepts connections only from this computer.</dd>
+			<dt>Data directory</dt>
+			<dd><code th:text="${dataDirectory}"></code></dd>
+			<dt>Encryption</dt>
+			<dd>Files are not encrypted by the app. Keep this directory on a volume protected by Windows BitLocker.</dd>
+			<dt>Backups</dt>
+			<dd>No automatic backups are made. Keep any backup encrypted and in a location you control.</dd>
+			<dt>Deletion and retention</dt>
+			<dd>No automatic expiry. The owner can explicitly delete saved drafts.</dd>
+			<dt>Uploads</dt>
+			<dd>Document uploads are not enabled.</dd>
+		</dl>
+		<p>Prior-case examples are stored separately from new-case drafts. Their content is not verified as current law. Local AI drafting is not connected yet.</p>
+		</section>
+		<form th:action="@{/logout}" method="post">
+			<button type="submit">Sign out</button>
+		</form>
+	</main>
+</body>
+</html>

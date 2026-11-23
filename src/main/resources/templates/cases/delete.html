@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Delete draft | Legal Drafter</title>
+</head>
+<body>
+	<main>
+		<h1>Delete this draft?</h1>
+		<p>This permanently deletes the saved draft titled <strong th:text="${draft.title}"></strong>.</p>
+		<form th:action="@{/cases/{id}/delete(id=${draft.id})}" method="post">
+			<button type="submit">Permanently delete draft</button>
+		</form>
+		<p><a th:href="@{/cases/{id}(id=${draft.id})}">Cancel</a></p>
+	</main>
+</body>
+</html>

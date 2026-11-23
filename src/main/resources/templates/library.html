@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Legal Drafter | Library</title>
+	<link rel="stylesheet" href="/library.css">
+</head>
+<body>
+	<header class="topbar">
+		<div class="brand"><span class="brand-mark" aria-hidden="true">LD</span><span>Legal Drafter</span></div>
+		<span class="spacer"></span>
+		<form class="signout-form" action="/logout" method="post">
+			<input type="hidden" name="_csrf" id="logoutCsrf">
+			<button class="signout" type="submit">Sign out</button>
+		</form>
+	</header>
+
+	<main class="app-shell">
+		<section class="welcome">
+			<div>
+				<h1>Your drafting library</h1>
+				<p>Search your drafts and prior-case examples from one place.</p>
+			</div>
+			<span class="local-badge">Stored locally · Owner access only</span>
+		</section>
+
+		<section class="panel start-panel" aria-labelledby="start-heading">
+			<div>
+				<h2 id="start-heading">Start fresh drafting</h2>
+				<p>Choose a format and create a separate, editable draft.</p>
+			</div>
+			<div class="start-form">
+				<div class="field">
+					<label for="newType">Draft type</label>
+					<select id="newType"></select>
+				</div>
+				<div class="field">
+					<label for="newName">Reference / draft name</label>
+					<input id="newName" type="text" maxlength="120" placeholder="Optional">
+				</div>
+				<button id="createDraft" class="primary" type="button">Create draft</button>
+			</div>
+		</section>
+
+		<section class="panel toolbar" aria-label="Library search and actions">
+			<label class="search-field">
+				<span class="search-mark" aria-hidden="true">⌕</span>
+				<input id="q" type="search" maxlength="200"
+						placeholder="Search drafts and prior cases: title, category, heading, passage, WPS, bail, IPC…"
+						aria-label="Search drafts and prior-case examples">
+				<span id="qCategory" class="query-category" hidden></span>
+			</label>
+			<select id="sort" class="sort" aria-label="Sort drafts">
+				<option value="updated">Newest first</option>
+				<option value="name">Name A–Z</option>
+			</select>
+			<button id="bkAll" type="button" title="Download editor drafts as JSON">Backup drafts</button>
+			<label class="file-action">Import backup
+				<input id="bkIn" type="file" accept=".json,application/json">
+			</label>
+			<label class="file-action">Import Word files
+				<input id="wordIn" type="file" accept=".doc,.docx,.txt,.md,text/plain,text/markdown" multiple>
+			</label>
+		</section>
+
+		<div class="content-layout">
+			<aside class="panel category-panel" aria-label="Filter drafts by type">
+				<p class="category-title">Library categories</p>
+				<nav id="nav2"></nav>
+			</aside>
+
+			<div class="main-column">
+				<section id="priorResults" class="panel" aria-labelledby="prior-results-heading" hidden>
+					<div class="results-heading">
+						<div>
+							<h2 id="prior-results-heading">Prior-case examples</h2>
+							<p>Search matches in titles, categories, headings, and passages. Results are not verified current law.</p>
+						</div>
+					</div>
+					<div id="priorResultsList" aria-live="polite"></div>
+				</section>
+				<section id="list" aria-label="Saved drafts" aria-live="polite"></section>
+				<section id="priorLibrary" class="panel prior-library" aria-labelledby="prior-library-heading" hidden>
+					<h2 id="prior-library-heading">Imported reference files</h2>
+					<div id="priorLibraryList"></div>
+				</section>
+				<p class="privacy-note">Prior-case material is a drafting example, not new-case evidence. Review all facts, dates, impugned orders, and authorities before use. To adapt a precedent, open it read-only and create a separate working copy.</p>
+			</div>
+		</div>
+		<dialog id="priorPreview" class="preview-panel" aria-labelledby="previewTitle">
+		<div class="preview-shell">
+			<header class="preview-header">
+				<div>
+					<h2 id="previewTitle">Prior-case preview</h2>
+					<p id="previewMeta"></p>
+				</div>
+				<button id="closePreview" type="button" aria-label="Close preview">Close</button>
+			</header>
+			<div class="preview-content">
+				<p class="preview-warning">Read-only source example. Its facts and legal authorities are not verified for a new case or current law.</p>
+				<p id="previewStatus" role="status"></p>
+				<div id="previewSections"></div>
+			</div>
+			<footer class="preview-footer">
+				<a id="sourceRecordLink" class="secondary-link" href="#">Source metadata</a>
+				<div class="field">
+					<label for="copyType">Create an editable copy as</label>
+					<select id="copyType"></select>
+				</div>
+				<button id="copyPriorCase" class="primary" type="button" disabled>Create working copy</button>
+			</footer>
+		</div>
+		</dialog>
+	</main>
+
+	<div id="toast" role="status" aria-live="polite"></div>
+	<script src="/mammoth.browser.min.js"></script>
+	<script src="/ld-db.js"></script>
+	<script src="/ld-lib.js"></script>
+</body>
+</html>

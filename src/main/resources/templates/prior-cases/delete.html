@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Delete indexed document - Legal Drafter</title>
+</head>
+<body>
+	<main>
+		<h1>Delete indexed document?</h1>
+		<p>This removes <strong th:text="${document.title}"></strong> and its extracted passages from the active database.</p>
+		<p>The original Word files are not changed. Copies in backups or SQLite free space may remain; this is not a secure-erase operation.</p>
+		<form th:action="@{/prior-cases/{id}/delete(id=${document.id})}" method="post">
+			<button type="submit">Delete indexed document</button>
+		</form>
+		<a th:href="@{/prior-cases/{id}(id=${document.id})}">Cancel</a>
+	</main>
+</body>
+</html>

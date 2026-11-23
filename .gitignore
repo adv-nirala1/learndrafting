@@ -1,0 +1,38 @@
+# Maven output
+/target/
+
+# Local IDE files
+/.vscode/
+/.idea/
+*.iml
+*.class
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.local.properties
+
+# App data, databases, uploads, and backups (never commit user matter files)
+/data/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.sqlite-shm
+*.sqlite-wal
+/uploads/
+**/owner.properties
+**/prior-case-files/
+*.zip
+*.bak
+*.backup
+*.backup.json
+legal-drafter-library-*.json
+*.doc
+*.docx
+
+# Local-only workspace notes
+/FILE_STRUCTURE_AND_CLEANUP.md
+/HELP.md

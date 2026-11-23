@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title th:text="${draft.title} + ' | Legal Drafter'">Case draft | Legal Drafter</title>
+</head>
+<body>
+	<main>
+		<h1 th:text="${draft.title}">Case title</h1>
+		<p><strong>Working draft — not finalized.</strong> Review all facts and legal content yourself.</p>
+		<dl>
+			<dt>Facts of this new case</dt>
+			<dd><pre th:text="${draft.facts}"></pre></dd>
+			<dt>Grounds</dt>
+			<dd><pre th:text="${draft.grounds}"></pre></dd>
+			<dt>Procedure</dt>
+			<dd><pre th:text="${draft.procedure}"></pre></dd>
+			<dt>Requested relief</dt>
+			<dd><pre th:text="${draft.requestedRelief}"></pre></dd>
+		</dl>
+		<p>Created <time th:text="${draft.createdAt}"></time>; updated <time th:text="${draft.updatedAt}"></time>.</p>
+		<p>
+			<a th:href="@{/cases/{id}/edit(id=${draft.id})}">Edit draft</a>
+			<a th:href="@{/cases/{id}/delete(id=${draft.id})}">Delete draft</a>
+			<a th:href="@{/cases}">All saved drafts</a>
+		</p>
+	</main>
+</body>
+</html>

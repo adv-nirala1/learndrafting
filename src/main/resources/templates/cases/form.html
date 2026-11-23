@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title th:text="${buttonLabel} + ' | Legal Drafter'">Case draft | Legal Drafter</title>
+</head>
+<body>
+	<main>
+		<h1 th:text="${buttonLabel}">Case draft</h1>
+		<p>Enter information for this new matter only. Prior-case facts and precedent examples are not included here.</p>
+		<p>Saved text is an editable working draft and is not finalized or checked for legal accuracy.</p>
+		<ul th:if="${errors}" role="alert">
+			<li th:each="error : ${errors}" th:text="${error}"></li>
+		</ul>
+		<form th:action="@{${formAction}}" th:object="${caseForm}" method="post">
+			<label for="title">Case title</label>
+			<input id="title" th:field="*{title}" maxlength="120" required>
+
+			<label for="facts">Facts of this new case</label>
+			<textarea id="facts" th:field="*{facts}" maxlength="50000" rows="10" required></textarea>
+
+			<label for="grounds">Grounds</label>
+			<textarea id="grounds" th:field="*{grounds}" maxlength="50000" rows="7"></textarea>
+
+			<label for="procedure">Procedure</label>
+			<p>Leave blank if unknown; do not guess.</p>
+			<textarea id="procedure" th:field="*{procedure}" maxlength="50000" rows="7"></textarea>
+
+			<label for="requestedRelief">Requested relief</label>
+			<textarea id="requestedRelief" th:field="*{requestedRelief}" maxlength="50000" rows="7"></textarea>
+
+			<button type="submit" th:text="${buttonLabel}">Save draft</button>
+		</form>
+		<p><a th:href="@{/cases}">Cancel and return to saved drafts</a></p>
+	</main>
+</body>
+</html>

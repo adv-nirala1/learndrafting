@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Sign in | Legal Drafter</title>
+	<link rel="stylesheet" th:href="@{/auth.css}">
+</head>
+<body>
+	<main class="auth-shell">
+		<section class="auth-brand" aria-label="Legal Drafter">
+			<div class="brand-mark" aria-hidden="true">LD</div>
+			<p class="eyebrow">LOCAL LEGAL WORKSPACE</p>
+			<h1>Legal Drafter</h1>
+			<p>One private workspace for your drafts and prior-case examples.</p>
+			<p class="brand-note">Your library opens after sign-in. Prior-case material stays separate from new-case facts.</p>
+		</section>
+		<section class="auth-card">
+			<p class="eyebrow">WELCOME BACK</p>
+			<h2>Sign in</h2>
+			<p class="auth-message" th:if="${param.setupComplete}" role="status">Owner account created. Sign in to continue.</p>
+			<p class="auth-message error" th:if="${param.error}" role="alert">Sign-in failed. Check your username and password.</p>
+			<p class="auth-message" th:if="${param.logout}" role="status">You have signed out.</p>
+			<form th:action="@{/login}" method="post">
+				<label for="username">Username</label>
+				<input id="username" name="username" autocomplete="username" required autofocus>
+				<label for="password">Password</label>
+				<input id="password" name="password" type="password" autocomplete="current-password" required>
+				<button type="submit">Sign in to your library <span aria-hidden="true">→</span></button>
+			</form>
+			<p class="auth-footnote">This application is configured for local use on this computer.</p>
+		</section>
+	</main>
+</body>
+</html>
