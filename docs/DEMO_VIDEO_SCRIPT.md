@@ -1,7 +1,8 @@
 # Legal Drafter — Screen Recorder Demo Script
 
-**Suggested length:** 4–6 minutes  
-**Audience:** Lawyers and staff who prepare and organize court drafts  
+**Suggested length:** 4–6 minutes
+
+**Audience:** Lawyers and staff who prepare and organize court drafts
 **Recording tip:** Use sample or redacted matters only. Do not show real client names, case numbers, passwords, or confidential files.
 
 ## 1. Opening — 15 seconds
