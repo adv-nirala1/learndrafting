@@ -1,4 +1,4 @@
-# Legal Drafter
+# Legal Drafter — learndrafting
 
 A Spring Boot web application for drafting and organizing legal documents. The editor runs in the browser; the Java server provides sign-in, persistent drafts, reference-library search, and Word document processing.
 
